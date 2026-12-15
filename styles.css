@@ -167,6 +167,16 @@ body {
   background: #095b54;
 }
 
+.login-card button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.login-card a[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.65;
+}
+
 .login-card button:active {
   transform: translateY(1px);
 }

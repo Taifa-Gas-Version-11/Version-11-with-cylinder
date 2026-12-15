@@ -34,7 +34,7 @@
             <strong>TAIFA GAS</strong>
           </div>
 
-          <h2>Sign in</h2>
+          <h2 id="form-title">Sign in</h2>
           <p class="subtitle">Enter your details to access your account.</p>
 
           <label for="email">Email address</label>
@@ -46,13 +46,15 @@
           </div>
           <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required />
 
-          <button type="submit" id="sign-in">Sign in</button>
+          <button type="submit" id="submit-button">Sign in</button>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
 
-          <p class="signup-copy">New to Taifa Gas? <a href="#" id="create-account">Create an account</a></p>
+          <p class="signup-copy" id="signup-copy">New to Taifa Gas? <a href="#" id="create-account">Create an account</a></p>
         </form>
       </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
