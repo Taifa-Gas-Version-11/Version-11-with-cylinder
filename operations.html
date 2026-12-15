@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d4f4f" />
+    <title>Operations | DREAMS Taifa Gas</title>
+    <link rel="stylesheet" href="operations.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./">DREAMS Taifa Gas <span>Operations</span></a>
+      <div class="session-controls">
+        <label for="active-role">Acting as</label>
+        <select id="active-role" disabled></select>
+        <button id="sign-out" class="button secondary" type="button">Sign out</button>
+      </div>
+    </header>
+    <main>
+      <nav id="tabs" aria-label="Operations sections"></nav>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <section id="content" aria-live="polite">
+        <p>Loading your account…</p>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="operations.js"></script>
+  </body>
+</html>

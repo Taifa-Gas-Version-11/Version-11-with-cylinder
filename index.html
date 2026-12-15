@@ -23,7 +23,7 @@
       </section>
 
       <section class="login-panel">
-        <form class="login-card" id="login-form" novalidate>
+        <form class="login-card" id="login-form" method="post" novalidate>
           <div class="mobile-brand">
             <div class="brand-mark brand-mark-small" aria-hidden="true">
               <svg viewBox="0 0 64 64" role="img">
@@ -57,8 +57,8 @@
           </div>
           <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required />
 
-          <button type="submit" id="submit-button">Sign in</button>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button type="submit" id="submit-button" disabled>Sign in</button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite">Sign-in is loading. If this message remains, reload the page.</p>
 
           <p class="signup-copy" id="signup-copy">New to DREAMS Taifa Gas? <a href="#" id="create-account">Create an account</a></p>
         </form>

@@ -23,6 +23,9 @@ function showMessage(text, success = false) {
 if (!authReady) {
   submitButton.disabled = true;
   showMessage("Password reset is temporarily unavailable. Please try again later.");
+} else {
+  submitButton.disabled = false;
+  showMessage("");
 }
 
 form.addEventListener("submit", async (event) => {

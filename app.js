@@ -33,12 +33,16 @@ if (!authReady) {
   forgotPassword.setAttribute("aria-disabled", "true");
   createAccount.setAttribute("aria-disabled", "true");
   showMessage("Sign-in is temporarily unavailable. Please try again later.");
+} else {
+  submitButton.disabled = false;
+  googleSignInButton.disabled = false;
+  showMessage("");
 }
 
 if (authReady) {
   supabase.auth.onAuthStateChange((event) => {
     if (event === "SIGNED_IN") {
-      showMessage("You are signed in successfully.", true);
+      window.location.assign(new URL("operations.html", window.location.href).href);
     }
   });
 }
@@ -71,7 +75,7 @@ googleSignInButton.addEventListener("click", async () => {
   try {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: new URL("./", window.location.href).href },
+      options: { redirectTo: new URL("operations.html", window.location.href).href },
     });
     if (error) throw error;
   } catch (error) {
@@ -98,7 +102,9 @@ form.addEventListener("submit", async (event) => {
       const { data, error } = await supabase.auth.signUp({
         email: email.value.trim(),
         password: password.value,
-        options: { emailRedirectTo: new URL("./", window.location.href).href },
+        options: {
+          emailRedirectTo: new URL("operations.html", window.location.href).href,
+        },
       });
       if (error) throw error;
       showMessage(
