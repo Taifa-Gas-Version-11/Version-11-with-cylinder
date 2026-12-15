@@ -1,4 +1,4 @@
--- DREAMS Taifa Gas operations backend.
+-- DREAMS TAIFA GAS SYSTEM operations backend.
 -- Opening stock is intentionally empty; load verified balances before recording sales.
 
 create type public.app_role as enum (

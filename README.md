@@ -1,4 +1,4 @@
-# DREAMS Taifa Gas
+# DREAMS TAIFA GAS SYSTEM
 
 Sign-in, password reset, and an operations dashboard backed by Supabase. GitHub Pages publishes the `main` branch from the repository root.
 
