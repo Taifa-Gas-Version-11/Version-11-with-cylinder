@@ -42,7 +42,7 @@ function setMode(nextMode) {
   forgotPassword.hidden = isSignup;
   signupCopy.firstChild.textContent = isSignup
     ? "Already have an account? "
-    : "New to Taifa Gas? ";
+    : "New to DREAMS Taifa Gas? ";
   createAccount.textContent = isSignup ? "Sign in" : "Create an account";
   showMessage("");
 }

@@ -1,6 +1,6 @@
 # Version-11-with-cylinder
 
-A Taifa Gas email sign-in page with Supabase account creation and password reset. GitHub Pages publishes the `main` branch from the repository root.
+A DREAMS Taifa Gas email sign-in page with Supabase account creation and password reset. GitHub Pages publishes the `main` branch from the repository root.
 
 ## Supabase setup
 
