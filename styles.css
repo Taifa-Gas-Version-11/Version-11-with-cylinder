@@ -167,6 +167,42 @@ body {
   background: #095b54;
 }
 
+.login-card .google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #ccd5d2;
+  color: #263330;
+  background: #fff;
+}
+
+.login-card .google-button:hover {
+  background: #f2f6f5;
+}
+
+.google-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: #788480;
+  font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  height: 1px;
+  flex: 1;
+  background: #dce3e1;
+  content: "";
+}
+
 .login-card button:disabled {
   cursor: wait;
   opacity: 0.65;

@@ -3,6 +3,7 @@ const email = document.querySelector("#email");
 const password = document.querySelector("#password");
 const message = document.querySelector("#form-message");
 const submitButton = document.querySelector("#submit-button");
+const googleSignInButton = document.querySelector("#google-sign-in");
 const forgotPassword = document.querySelector("#forgot-password");
 const createAccount = document.querySelector("#create-account");
 const formTitle = document.querySelector("#form-title");
@@ -28,9 +29,18 @@ function showMessage(text, success = false) {
 
 if (!authReady) {
   submitButton.disabled = true;
+  googleSignInButton.disabled = true;
   forgotPassword.setAttribute("aria-disabled", "true");
   createAccount.setAttribute("aria-disabled", "true");
   showMessage("Sign-in is temporarily unavailable. Please try again later.");
+}
+
+if (authReady) {
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_IN") {
+      showMessage("You are signed in successfully.", true);
+    }
+  });
 }
 
 function setMode(nextMode) {
@@ -53,6 +63,23 @@ function validEmail() {
   email.focus();
   return false;
 }
+
+googleSignInButton.addEventListener("click", async () => {
+  if (!authReady) return;
+  showMessage("");
+  googleSignInButton.disabled = true;
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: new URL("./", window.location.href).href },
+    });
+    if (error) throw error;
+  } catch (error) {
+    showMessage(error.message || "Google sign-in failed. Please try again.");
+  } finally {
+    googleSignInButton.disabled = false;
+  }
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
